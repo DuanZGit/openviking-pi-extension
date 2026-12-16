@@ -1,0 +1,48 @@
+{
+  "url": "http://127.0.0.1:1933",
+  "api_key": "YOUR_OPENVIKING_API_KEY",
+  "timeout": 900,
+  "plugin": {
+    "recallQueryExpansion": "off",
+    "recallCompress": "off",
+    "pi": {
+      "takeoverEnabled": false,
+      "scoreThreshold": 0.79,
+      "recallLimit": 4,
+      "recallMaxTokens": 1200,
+      "recallTokenBudget": 1200,
+      "recallDedupTurns": 8,
+      "recallEventsDecayProtection": "3d",
+      "profileTokenBudget": 3000,
+      "skillCatalog": true,
+      "skillCatalogTokenBudget": 1200,
+      "minQueryLength": 10,
+      "recallQueryFilters": [
+        "d|^\\s*【系统恢复】|"
+      ],
+      "recallExcludeUris": [
+        "viking://user/alice/skills",
+        "viking://agent/skills",
+        "viking://resources/handoff"
+      ],
+      "mcpToolAllow": [
+        "read",
+        "write",
+        "edit",
+        "list",
+        "grep",
+        "remember",
+        "forget",
+        "rm",
+        "mv",
+        "search",
+        "find",
+        "session_history",
+        "list_users",
+        "rule_search"
+      ],
+      "commitTokenThreshold": 60000,
+      "commitIdleSeconds": 1800
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "openviking-pi-extension",
+  "version": "2.1.0",
+  "description": "Zero-dependency, high-speed OpenViking v0.5.9 extension for pi and pi-web (stateless MCP, multi-session isolation, /va & /vd)",
+  "license": "Apache-2.0",
+  "author": "DuanZGit",
+  "type": "module",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "pi-web",
+    "openviking",
+    "mcp"
+  ],
+  "homepage": "https://github.com/DuanZGit/openviking-pi-extension#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DuanZGit/openviking-pi-extension.git"
+  },
+  "files": [
+    "index.ts",
+    "lib",
+    "scripts",
+    "skills",
+    "examples",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  }
+}

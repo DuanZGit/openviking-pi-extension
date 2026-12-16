@@ -1,0 +1,102 @@
+{
+  "embedding": {
+    "dense": {
+      "api_base": "https://api.siliconflow.cn/v1",
+      "api_key": "YOUR_EMBEDDING_API_KEY",
+      "provider": "openai",
+      "dimension": 1024,
+      "model": "BAAI/bge-m3"
+    },
+    "text_source": "summary_first"
+  },
+  "vlm": {
+    "api_base": "http://127.0.0.1:3425/v1",
+    "api_key": "YOUR_LLM_API_KEY",
+    "provider": "openai",
+    "model": "group/auto-dfmodel",
+    "temperature": 0,
+    "thinking": false,
+    "reasoning_effort": "none",
+    "max_retries": 2,
+    "max_tokens": 16384,
+    "max_concurrent": 4,
+    "credentials": [
+      {
+        "id": "primary-fast-json",
+        "provider": "openai",
+        "model": "group/auto-dfmodel",
+        "api_base": "http://127.0.0.1:3425/v1",
+        "api_key": "YOUR_LLM_API_KEY",
+        "max_tokens": 16384,
+        "reasoning_effort": "none"
+      },
+      {
+        "id": "failover-fast-json",
+        "provider": "openai",
+        "model": "group/1214",
+        "api_base": "http://127.0.0.1:3425/v1",
+        "api_key": "YOUR_LLM_API_KEY",
+        "max_tokens": 16384,
+        "reasoning_effort": "none"
+      }
+    ]
+  },
+  "query_planner": {
+    "api_base": "http://127.0.0.1:3425/v1",
+    "api_key": "YOUR_LLM_API_KEY",
+    "provider": "openai",
+    "model": "group/auto-dfmodel",
+    "temperature": 0,
+    "thinking": false,
+    "reasoning_effort": "none",
+    "max_retries": 2,
+    "max_tokens": 512,
+    "max_concurrent": 2
+  },
+  "allow_private_networks": true,
+  "server": {
+    "auth_mode": "api_key",
+    "root_api_key": "YOUR_OPENVIKING_ROOT_API_KEY",
+    "host": "127.0.0.1",
+    "port": 1933,
+    "public_base_url": "https://your-public-host.example.com",
+    "timeout_keep_alive": 75,
+    "gc_freeze_on_startup": true,
+    "observability": {
+      "metrics": {
+        "enabled": true
+      },
+      "traces": {
+        "enabled": true,
+        "protocol": "local"
+      }
+    },
+    "user_config_defaults": {
+      "auto_commit_policy": {
+        "pending_token_threshold": 60000,
+        "message_count_threshold": 80,
+        "idle_timeout_seconds": 1800,
+        "keep_recent_count": 0,
+        "min_commit_interval_seconds": 0
+      }
+    }
+  },
+  "storage": {
+    "workspace": "/path/to/openviking-workspace",
+    "agfs": {
+      "pathlock": {
+        "provider": "sqlite"
+      }
+    }
+  },
+  "memory": {
+    "session_auto_commit": {
+      "enabled": true
+    }
+  },
+  "retrieval": {
+    "enable_intent": true,
+    "recall_intent_timeout_s": 4,
+    "apply_rerank_to_context": false
+  }
+}

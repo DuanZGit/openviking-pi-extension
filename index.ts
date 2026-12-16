@@ -18,7 +18,7 @@ import { compileValidator } from "./lib/schema.mjs";
 import { createSealAdapter, guardToolCall, noticeToolResult } from "./lib/guards.mjs";
 import { captureBranch, commitSession } from "./lib/capture.mjs";
 import { fetchSessionOpening, RecallLedger, RecallManager, recallForPrompt } from "./lib/recall.mjs";
-import { archiveLocalSession, deleteLocalSession } from "./lib/session-actions.mjs";
+import { activeSubagentCount, archiveLocalSession, deleteLocalSession } from "./lib/session-actions.mjs";
 import { createTakeoverManager } from "./lib/takeover.mjs";
 
 const EXTENSION_DIR = dirname(fileURLToPath(import.meta.url));
@@ -423,6 +423,21 @@ export default async function openvikingExtension(pi: ExtensionAPI) {
         `OpenViking: wait for the current response to finish before running /${mode === "delete" ? "vd" : "va"}`,
         "warning",
       );
+      return;
+    }
+
+    const activeSubs = activeSubagentCount(piSessionId);
+    if (activeSubs > 0) {
+      ctx?.ui?.notify?.(
+        `OpenViking: ${activeSubs} background subagent(s) still running or pending delivery; wait before /${mode === "delete" ? "vd" : "va"}`,
+        "warning",
+      );
+      return;
+    }
+    const sm = ctx?.sessionManager as any;
+    const hdr = typeof sm?.getEntries === "function" ? sm.getEntries() : [];
+    if (hdr.some((e: any) => e?.type === "custom" && (e.customType === "pi-web:subagent" || e.customType === "pi-web:side"))) {
+      ctx?.ui?.notify?.("OpenViking: this is a subagent/side session; run /va or /vd in the main session", "warning");
       return;
     }
 

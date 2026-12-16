@@ -1,4 +1,4 @@
-# OpenViking Extension for pi & pi-web (`v2.1.0`)
+# OpenViking Extension for pi & pi-web (`v2.2.0`)
 
 <p align="center"><strong>English</strong> | <a href="./README.zh-CN.md">中文</a></p>
 
@@ -88,3 +88,8 @@ node scripts/doctor.mjs
 Licensed under the [Apache License 2.0](./LICENSE).
 
 The OpenViking protocol integration and the bundled `skills/` directory are based on [`volcengine/OpenViking`](https://github.com/volcengine/OpenViking) (`v0.5.9`, specifically `examples/pi-coding-agent-extension` and `examples/agent-hook-plugin`, Apache-2.0).
+
+## Subagents (v2.2.0)
+- Background subagent reports (`pi-web:subagent-notification`) are captured into OpenViking.
+- `/va` and `/vd` refuse to run while subagents are running or pending delivery, and inside subagent/side sessions.
+- `/vd` also deletes all descendant subagent/side `.jsonl` files and their index/state entries.

@@ -18,6 +18,19 @@ test("subagent-notification custom_message is captured", () => {
   assert.equal(t[0].turnId, "n1");
 });
 
+test("entry timestamp is forwarded as created_at", () => {
+  const branch = [
+    { id: "m1", timestamp: "2026-11-07T15:42:20.349Z", message: { role: "user", content: "hello" } },
+    { id: "m2", timestamp: 1794000000000, message: { role: "assistant", content: "hi" } },
+    { id: "m3", message: { role: "user", content: "no ts" } },
+  ];
+  const t = decodeBranchTurns(branch, {}, { captureAssistantTurns: true });
+  assert.equal(t.length, 3);
+  assert.equal(t[0].payload.created_at, "2026-11-07T15:42:20.349Z");
+  assert.equal(t[1].payload.created_at, new Date(1794000000000).toISOString());
+  assert.equal("created_at" in t[2].payload, false);
+});
+
 test("descendants collected transitively; /vd cascades", async () => {
   const root = mkdtempSync(join(tmpdir(), "ov-sub-"));
   try {

@@ -17,7 +17,7 @@ import { createMcpClient, ovRequest, rootKeyHint } from "./lib/http.mjs";
 import { compileValidator } from "./lib/schema.mjs";
 import { createSealAdapter, guardToolCall, noticeToolResult } from "./lib/guards.mjs";
 import { captureBranch, commitSession } from "./lib/capture.mjs";
-import { fetchSessionOpening, RecallLedger, RecallManager, recallForPrompt } from "./lib/recall.mjs";
+import { EMPTY_RECALL_HINT, fetchSessionOpening, RecallLedger, RecallManager, recallForPrompt } from "./lib/recall.mjs";
 import { activeSubagentCount, archiveLocalSession, deleteLocalSession } from "./lib/session-actions.mjs";
 import { createTakeoverManager } from "./lib/takeover.mjs";
 
@@ -291,6 +291,10 @@ export default async function openvikingExtension(pi: ExtensionAPI) {
     if (opening) parts.push(opening);
     if (toolNames.length) {
       parts.push(`OpenViking tools (use these for viking:// URIs): ${toolNames.join(", ")}.`);
+      parts.push(
+        "OpenViking holds this user's own saved history (past sessions, decisions, lessons, troubleshooting). " +
+          'Injected context is only a hint: before answering a question that may depend on what the user said or hit before, call openviking_search with the user\'s message verbatim (mode="context").',
+      );
     }
     if (!parts.length) return;
     return { systemPrompt: `${event.systemPrompt}\n\n${parts.join("\n\n")}` };
@@ -311,6 +315,9 @@ export default async function openvikingExtension(pi: ExtensionAPI) {
       const excludeUris = recall.excludeUris(cfg);
       const res = await recallForPrompt(cfg, piSessionId, prompt, excludeUris, { budgetMs: HANDLER_BUDGET_MS });
       recall.setBlock(res.block || null);
+      recall.setEmptyHint(
+        !res.block && cfg.recallEmptyHint && (res.stage === "context" || res.stage === "find") ? EMPTY_RECALL_HINT : null,
+      );
     }
 
     const sm = ctx?.sessionManager as any;

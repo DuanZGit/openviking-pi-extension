@@ -1,6 +1,6 @@
 {
   "name": "openviking-pi-extension",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Zero-dependency, high-speed OpenViking v0.5.9 extension for pi and pi-web (stateless MCP, multi-session isolation, /va & /vd)",
   "license": "Apache-2.0",
   "author": "DuanZGit",
